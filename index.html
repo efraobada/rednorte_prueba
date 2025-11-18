@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Reporte Red Norte - SETI 2025</title>
+
+  <!-- Fuente -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN (se puede usar sin problema en GitHub Pages) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tus estilos personalizados -->
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="text-slate-800">
+
+  <!-- HEADER -->
+  <header class="bg-gradient-to-r from-slate-900 via-slate-900 to-blue-700 text-white shadow-lg">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <!-- icono -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-blue-200" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6 2a2 2 0 00-2 2v16a1 1 0 001.447.894L9 19.118l3.553 1.776a1 1 0 00.894 0L17 19.118l3.553 1.776A1 1 0 0022 20V4a2 2 0 00-2-2H6z"/>
+            </svg>
+            <h1 class="text-xl md:text-2xl font-bold tracking-tight">
+              REPORTE RED NORTE - SETI 2025
+            </h1>
+          </div>
+          <p class="text-xs md:text-sm text-blue-100 mt-1">
+            Generación de tramas A, D1, D2, E, F y J para envío a SETI.
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6 pb-16">
+
+    <!-- NAV TRAMAS -->
+    <section class="mt-6 mb-6 soft-2 bg-white rounded-2xl px-5 py-4">
+      <p class="badge-title text-xs md:text-sm font-medium text-slate-500 mb-3">
+        Seleccione el tipo de reporte
+      </p>
+      <div class="grid gap-2 sm:grid-cols-3 lg:grid-cols-6">
+        <button data-target="tramaA"
+                class="btn-trama flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200
+                       bg-slate-50 text-slate-700 text-sm font-semibold hover:bg-slate-100 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M6 2a2 2 0 00-2 2v16a1 1 0 001.447.894L9 19.118l3.553 1.776a1 1 0 00.894 0L17 19.118l3.553 1.776A1 1 0 0022 20V4a2 2 0 00-2-2H6z"/>
+          </svg>
+          TRAMA A
+        </button>
+        <button data-target="tramaJ"
+                class="btn-trama flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200
+                       bg-slate-50 text-slate-700 text-sm font-semibold hover:bg-slate-100 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M4 4a2 2 0 012-2h8a2 2 0 012 2v2h2a2 2 0 012 2v12a1 1 0 01-1.447.894L16 19.118l-3.553 1.776a1 1 0 01-.894 0L8 19.118l-3.553 1.776A1 1 0 013 20V6a2 2 0 011-1.732V4z"/>
+          </svg>
+          TRAMA J
+        </button>
+        <button data-target="tramaD1"
+                class="btn-trama flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200
+                       bg-slate-50 text-slate-700 text-sm font-semibold hover:bg-slate-100 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M5 3a2 2 0 00-2 2v14a1 1 0 001.447.894L8 18.118l3.553 1.776a1 1 0 00.894 0L16 18.118l3.553 1.776A1 1 0 0021 19V5a2 2 0 00-2-2H5z"/>
+          </svg>
+          TRAMA D1
+        </button>
+        <button data-target="tramaD2"
+                class="btn-trama flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200
+                       bg-slate-50 text-slate-700 text-sm font-semibold hover:bg-slate-100 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M4 5a2 2 0 012-2h7a2 2 0 012 2v3h3a2 2 0 012 2v9a1 1 0 01-1.447.894L15 18.118l-3.553 1.776a1 1 0 01-.894 0L7 18.118l-3.553 1.776A1 1 0 012 19V7a2 2 0 012-2z"/>
+          </svg>
+          TRAMA D2
+        </button>
+        <button data-target="tramaE"
+                class="btn-trama flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200
+                       bg-slate-50 text-slate-700 text-sm font-semibold hover:bg-slate-100 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M4 6a2 2 0 012-2h12a2 2 0 012 2v3H4V6zm0 5h16v7a2 2 0 01-2 2H6a2 2 0 01-2-2v-7z"/>
+          </svg>
+          TRAMA E
+        </button>
+        <button data-target="tramaF"
+                class="btn-trama flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200
+                       bg-slate-50 text-slate-700 text-sm font-semibold hover:bg-slate-100 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3 5a2 2 0 012-2h14a2 2 0 012 2v3H3V5zm0 5h18v9a2 2 0 01-2 2H5a2 2 0 01-2-2v-9z"/>
+          </svg>
+          TRAMA F
+        </button>
+      </div>
+    </section>
+
+    <!-- ============= TRAMA A ============= -->
+    <section id="tramaA" data-trama class="soft bg-white rounded-2xl p-6 space-y-6">
+      <h2 class="text-lg md:text-xl font-semibold text-slate-800 mb-2">
+        Formulario TRAMA A REPORTE DE RECURSOS DE SALUD
+      </h2>
+
+      <div class="grid md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-xs text-slate-500 mb-1">Periodo de Reporte</label>
+          <input id="a_periodo" type="month"
+                 class="w-full rounded-lg border border-slate-200 p-2.5 focus:ring-4 focus:ring-indigo-200">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-500 mb-1">Código de la IPRESS</label>
+          <input id="a_ipress" type="number" min="0" step="1"
+                 class="w-full rounded-lg border border-slate-200 p-2.5 focus:ring-4 focus:ring-indigo-200"
+                 placeholder="Ej. 00002389">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-500 mb-1">Código de la UGIPRESS</label>
+          <input id="a_ugipress" type="number" min="0" step="1"
+                 class="w-full rounded-lg border border-slate-200 p-2.5 focus:ring-4 focus:ring-indigo-200"
+                 placeholder="Ej. 00002389">
+        </div>
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold text-slate-500 mb-2 uppercase tracking-wide">Infraestructura y Equipamiento</p>
+        <div class="grid md:grid-cols-4 gap-4">
+          <div>
+            <label class="block text-xs text-slate-500 mb-1">Consultorios Físicos</label>
+            <input id="a_cf" type="number" min="0" step="1" value="0"
+                   class="w-full rounded-lg border border-slate-200 p-2.5 focus:ring-4 focus:ring-emerald-200">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-500 mb-1">Consultorios Funcionales</label>
+            <input id="a_cfunc" type="number" min="0" step="1" value="0"
+                   class="w-full rounded-lg border border-slate-200 p-2.5 focus:ring-4 focus:ring-emerald-200">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-500 mb-1">Camas Hospitalarias</label>
+            <input id="a_camas" type="number" min="0" step="1" value="0"
+                   class="w-full rounded-lg border border-slate-200 p-2.5 focus:ring-4 focus:ring-emerald-200">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-500 mb-1">Ambulancias</label>
+            <input id="a_ambu" type="number" min="0" step="1" value="0"
+                   class="w-full rounded-lg border border-slate-200 p-2.5 focus:ring-4 focus:ring-emerald-200">
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold text-slate-500 mb-2 uppercase tracking-wide">Personal Médico Principal</p>
+        <div class="grid md:grid-cols-4 gap-4">
+          <div>
+            <label class="block text-xs text-slate-500 mb-1">Total de Médicos</label>
+            <input id="a_tmed" type="number" min="0" step="1" value="0"
+                   class="w-full rounded-lg border border-slate-200 p-2.5 focus:ring-4 focus:ring-rose-200">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-500 mb-1">Médicos SERUMS</label>
+            <input id="a_serums" type="number" min="0" step="1" value="0"
+                   class="w-full rounded-lg border border-slate-200 p-2.5 focus:ring-4 focus:ring-rose-200">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-500 mb-1">Médicos Residentes</label>
+            <input id="a_res" type="number" min="0" step="1" value="0"
+                   class="w-full rounded-lg border border-slate-200 p-2.5 focus:ring-4 focus:ring-rose-200">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-500 mb-1">Enfermeras</label>
+            <input id="a_enf" type="number" min="0" step="1" value="0"
+                   class="w-full rounded-lg border border-slate-200 p-2.5 focus:ring-4 focus:ring-rose-200">
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold text-slate-500 mb-2 uppercase tracking-wide">Personal Especializado</p>
+        <div class="grid md:grid-cols-4 gap-4">
+          <div>
+            <label class="block text-xs text-slate-500 mb-1">Odontólogos</label>
+            <input id="a_odo" type="number" min="0" step="1" value="0"
+                   class="w-full rounded-lg border border-slate-200 p-2.5 focus:ring-4 focus:ring-violet-200">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-500 mb-1">Psicólogos</label>
+            <input id="a_psi" type="number" min="0" step="1" value="0"
+                   class="w-full rounded-lg border border-slate-200 p-2.5 focus:ring-4 focus:ring-violet-200">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-500 mb-1">Nutricionistas</label>
+            <input id="a_nut" type="number" min="0" step="1" value="0"
+                   class="w-full rounded-lg border border-slate-200 p-2.5 focus:ring-4 focus:ring-violet-200">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-500 mb-1">Tecnólogos Médicos</label>
+            <input id="a_tec" type="number" min="0" step="1" value="0"
+                   class="w-full rounded-lg border border-slate-200 p-2.5 focus:ring-4 focus:ring-violet-200">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-500 mb-1">Obstétricos</label>
+            <input id="a_obs" type="number" min="0" step="1" value="0"
+                   class="w-full rounded-lg border border-slate-200 p-2.5 focus:ring-4 focus:ring-violet-200">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-500 mb-1">Farmacéuticos</label>
+            <input id="a_far" type="number" min="0" step="1" value="0"
+                   class="w-full rounded-lg border border-slate-200 p-2.5 focus:ring-4 focus:ring-violet-200">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-500 mb-1">Auxiliares/Técnicos</label>
+            <input id="a_aux" type="number" min="0" step="1" value="0"
+                   class="w-full rounded-lg border border-slate-200 p-2.5 focus:ring-4 focus:ring-violet-200">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-500 mb-1">Asistenciales</label>
+            <input id="a_asis" type="number" min="0" step="1" value="0"
+                   class="w-full rounded-lg border border-slate-200 p-2.5 focus:ring-4 focus:ring-violet-200">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-500 mb-1">Otros profesionales</label>
+            <input id="a_otros" type="number" min="0" step="1" value="0"
+                   class="w-full rounded-lg border border-slate-200 p-2.5 focus:ring-4 focus:ring-violet-200">
+          </div>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-3 pt-2">
+        <button id="a_btnDescargar"
+                class="rounded-xl px-5 py-2.5 font-semibold bg-blue-600 text-white hover:bg-blue-700 flex items-center justify-center gap-2">
+          <span>Descargar TXT (TAA0)</span>
+        </button>
+        <button id="a_btnEjemplo"
+                class="rounded-xl px-5 py-2.5 font-semibold bg-emerald-500 text-white hover:bg-emerald-600">
+          Rellenar ejemplo
+        </button>
+        <button id="a_btnLimpiar"
+                class="rounded-xl px-5 py-2.5 font-semibold bg-slate-200 text-slate-800 hover:bg-slate-300">
+          Limpiar formulario
+        </button>
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-xs text-slate-500">Vista previa de la línea TRAMA A</span>
+          <div class="flex items-center gap-2">
+            <button id="a_btnCopiar" type="button"
+                    class="text-[11px] px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 hover:bg-slate-300">
+              Copiar cadena
+            </button>
+            <span id="a_estado"
+                  class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">—</span>
+          </div>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-3">
+          <code id="a_preview"
+                class="block font-mono text-xs break-all text-slate-800">—</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= TRAMA D1 ============= -->
+    <section id="tramaD1" data-trama class="soft bg-white rounded-2xl p-6 space-y-6 hidden">
+      <h2 class="text-lg md:text-xl font-semibold mb-2">TRAMA D1 – Servicio / Especialidad (Catálogo UPS)</h2>
+
+      <div class="grid md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-xs text-slate-500 mb-1">Periodo de Reporte</label>
+          <input id="d1_periodo" type="month"
+                 class="w-full rounded-lg border border-slate-200 p-2.5 focus:ring-4 focus:ring-indigo-200">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-500 mb-1">Código de la IPRESS</label>
+          <input id="d1_ipress" type="number" min="0" step="1"
+                 class="w-full rounded-lg border border-slate-200 p-2.5 focus:ring-4 focus:ring-indigo-200"
+                 placeholder="Ej. 00002389">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-500 mb-1">Código de la UGIPRESS</label>
+          <input id="d1_ugipress" type="number" min="0" step="1"
+                 class="w-full rounded-lg border border-slate-200 p-2.5 focus:ring-4 focus:ring-indigo-200"
+                 placeholder="Ej. 00002389">
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <p class="text-xs text-slate-500 font-medium">
+            Detalle por Servicio / Especialidad (puedes agregar varias filas)
+          </p>
+          <button id="d1_addRow" type="button"
+                  class="px-4 py-2 rounded-xl bg-emerald-500 text-white text-xs font-semibold hover:bg-emerald-600">
+            + Agregar Servicio / Especialidad
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-[11px] md:text-xs">
+            <thead class="bg-slate-50">
+              <tr>
+                <th class="px-2 py-1 text-left font-semibold">Servicio / Especialidad Catálogo UPS</th>
+                <th class="px-2 py-1 text-center font-semibold">Ingresos</th>
+                <th class="px-2 py-1 text-center font-semibold">Egresos</th>
+                <th class="px-2 py-1 text-center font-semibold">Estancias</th>
+                <th class="px-2 py-1 text-center font-semibold">Pacientes Días</th>
+                <th class="px-2 py-1 text-center font-semibold">Camas</th>
+                <th class="px-2 py-1 text-center font-semibold">Días Cama Disponible</th>
+                <th class="px-2 py-1 text-center font-semibold">Fallecidos</th>
+                <th class="px-2 py-1 text-center font-semibold">Quitar</th>
+              </tr>
+            </thead>
+            <tbody id="d1_body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-3">
+        <button id="d1_btnDescargar"
+                class="rounded-xl px-5 py-2.5 font-semibold bg-blue-600 text-white hover:bg-blue-700">
+          Descargar TXT (D1)
+        </button>
+        <button id="d1_btnLimpiar"
+                class="rounded-xl px-5 py-2.5 font-semibold bg-slate-200 text-slate-800 hover:bg-slate-300">
+          Limpiar
+        </button>
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-xs text-slate-500">Vista previa (una línea por servicio)</span>
+          <div class="flex items-center gap-2">
+            <button id="d1_btnCopiar" type="button"
+                    class="text-[11px] px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 hover:bg-slate-300">
+              Copiar cadena
+            </button>
+            <span id="d1_estado"
+                  class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Sin filas</span>
+          </div>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-3">
+          <pre id="d1_preview"
+               class="whitespace-pre-wrap font-mono text-[11px] md:text-xs text-slate-800">—</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= TRAMA D2 ============= -->
+    <section id="tramaD2" data-trama class="soft bg-white rounded-2xl p-6 space-y-6 hidden">
+      <h2 class="text-lg md:text-xl font-semibold mb-2">TRAMA D2 – Egresos por Diagnóstico</h2>
+
+      <div class="grid md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-xs text-slate-500 mb-1">Periodo de Reporte</label>
+          <input id="d2_periodo" type="month"
+                 class="w-full rounded-lg border border-slate-200 p-2.5 focus:ring-4 focus:ring-indigo-200">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-500 mb-1">Código de la IPRESS</label>
+          <input id="d2_ipress" type="number" min="0" step="1"
+                 class="w-full rounded-lg border border-slate-200 p-2.5 focus:ring-4 focus:ring-indigo-200"
+                 placeholder="Ej. 00002389">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-500 mb-1">Código de la UGIPRESS</label>
+          <input id="d2_ugipress" type="number" min="0" step="1"
+                 class="w-full rounded-lg border border-slate-200 p-2.5 focus:ring-4 focus:ring-indigo-200"
+                 placeholder="Ej. 00002389">
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <p class="text-xs text-slate-500 font-medium">
+            Detalle de egresos (un diagnóstico por fila)
+          </p>
+          <button id="d2_addRow" type="button"
+                  class="px-4 py-2 rounded-xl bg-emerald-500 text-white text-xs font-semibold hover:bg-emerald-600">
+            + Agregar Diagnóstico
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-[11px] md:text-xs">
+            <thead class="bg-slate-50">
+              <tr>
+                <th class="px-2 py-1 text-left font-semibold">Sexo del Paciente</th>
+                <th class="px-2 py-1 text-left font-semibold">Grupo de Edad en años</th>
+                <th class="px-2 py-1 text-left font-semibold">Diagnóstico de Egreso</th>
+                <th class="px-2 py-1 text-center font-semibold">Egresos</th>
+                <th class="px-2 py-1 text-center font-semibold">Quitar</th>
+              </tr>
+            </thead>
+            <tbody id="d2_body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-3">
+        <button id="d2_btnDescargar"
+                class="rounded-xl px-5 py-2.5 font-semibold bg-blue-600 text-white hover:bg-blue-700">
+          Descargar TXT (D2)
+        </button>
+        <button id="d2_btnLimpiar"
+                class="rounded-xl px-5 py-2.5 font-semibold bg-slate-200 text-slate-800 hover:bg-slate-300">
+          Limpiar
+        </button>
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-xs text-slate-500">Vista previa (una línea por diagnóstico)</span>
+          <div class="flex items-center gap-2">
+            <button id="d2_btnCopiar" type="button"
+                    class="text-[11px] px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 hover:bg-slate-300">
+              Copiar cadena
+            </button>
+            <span id="d2_estado"
+                  class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Sin filas</span>
+          </div>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-3">
+          <pre id="d2_preview"
+               class="whitespace-pre-wrap font-mono text-[11px] md:text-xs text-slate-800">—</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= TRAMA E ============= -->
+    <section id="tramaE" data-trama class="soft bg-white rounded-2xl p-6 space-y-6 hidden">
+      <h2 class="text-lg md:text-xl font-semibold mb-2">TRAMA E – Partos y Nacimientos</h2>
+
+      <div class="grid md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-xs text-slate-500 mb-1">Periodo de Reporte</label>
+          <input id="e_periodo" type="month"
+                 class="w-full rounded-lg border border-slate-200 p-2.5 focus:ring-4 focus:ring-indigo-200">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-500 mb-1">Código de la IPRESS</label>
+          <input id="e_ipress" type="number" min="0" step="1"
+                 class="w-full rounded-lg border border-slate-200 p-2.5 focus:ring-4 focus:ring-indigo-200"
+                 placeholder="Ej. 00002389">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-500 mb-1">Código de la UGIPRESS</label>
+          <input id="e_ugipress" type="number" min="0" step="1"
+                 class="w-full rounded-lg border border-slate-200 p-2.5 focus:ring-4 focus:ring-indigo-200"
+                 placeholder="Ej. 00002389">
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <p class="text-xs text-slate-500 font-medium">
+            Detalle de partos (un registro por fila)
+          </p>
+          <button id="e_addRow" type="button"
+                  class="px-4 py-2 rounded-xl bg-emerald-500 text-white text-xs font-semibold hover:bg-emerald-600">
+            + Agregar fila de parto
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-[11px] md:text-xs">
+            <thead class="bg-slate-50">
+              <tr>
+                <th class="px-2 py-1 text-left font-semibold">Tipo de Parto</th>
+                <th class="px-2 py-1 text-left font-semibold">Complicación del Parto</th>
+                <th class="px-2 py-1 text-center font-semibold">Partos</th>
+                <th class="px-2 py-1 text-center font-semibold">Total de Nacimientos</th>
+                <th class="px-2 py-1 text-center font-semibold">Nacimientos Vivos</th>
+                <th class="px-2 py-1 text-center font-semibold">Nacimientos Muertos</th>
+                <th class="px-2 py-1 text-center font-semibold">Quitar</th>
+              </tr>
+            </thead>
+            <tbody id="e_body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-3">
+        <button id="e_btnDescargar"
+                class="rounded-xl px-5 py-2.5 font-semibold bg-blue-600 text-white hover:bg-blue-700">
+          Descargar TXT (E)
+        </button>
+        <button id="e_btnLimpiar"
+                class="rounded-xl px-5 py-2.5 font-semibold bg-slate-200 text-slate-800 hover:bg-slate-300">
+          Limpiar
+        </button>
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-xs text-slate-500">Vista previa (una línea por fila de parto)</span>
+          <div class="flex items-center gap-2">
+            <button id="e_btnCopiar" type="button"
+                    class="text-[11px] px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 hover:bg-slate-300">
+              Copiar cadena
+            </button>
+            <span id="e_estado"
+                  class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Sin filas</span>
+          </div>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-3">
+          <pre id="e_preview"
+               class="whitespace-pre-wrap font-mono text-[11px] md:text-xs text-slate-800">—</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= TRAMA F ============= -->
+    <section id="tramaF" data-trama class="soft bg-white rounded-2xl p-6 space-y-6 hidden">
+      <h2 class="text-lg md:text-xl font-semibold mb-2">TRAMA F – Eventos por Grupo de Edad</h2>
+
+      <div class="grid md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-xs text-slate-500 mb-1">Periodo de Reporte</label>
+          <input id="f_periodo" type="month"
+                 class="w-full rounded-lg border border-slate-200 p-2.5 focus:ring-4 focus:ring-indigo-200">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-500 mb-1">Código de la IPRESS</label>
+          <input id="f_ipress" type="number" min="0" step="1"
+                 class="w-full rounded-lg border border-slate-200 p-2.5 focus:ring-4 focus:ring-indigo-200"
+                 placeholder="Ej. 00002389">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-500 mb-1">Código de la UGIPRESS</label>
+          <input id="f_ugipress" type="number" min="0" step="1"
+                 class="w-full rounded-lg border border-slate-200 p-2.5 focus:ring-4 focus:ring-indigo-200"
+                 placeholder="Ej. 00002389">
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <p class="text-xs text-slate-500 font-medium">
+            Detalle de eventos (desde Sexo del Paciente)
+          </p>
+          <button id="f_addRow" type="button"
+                  class="px-4 py-2 rounded-xl bg-emerald-500 text-white text-xs font-semibold hover:bg-emerald-600">
+            + Agregar fila
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-[11px] md:text-xs">
+            <thead class="bg-slate-50">
+              <tr>
+                <th class="px-2 py-1 text-left font-semibold">Sexo del Paciente</th>
+                <th class="px-2 py-1 text-left font-semibold">Grupo de Edad en años</th>
+                <th class="px-2 py-1 text-center font-semibold">Eventos</th>
+                <th class="px-2 py-1 text-center font-semibold">Total</th>
+                <th class="px-2 py-1 text-center font-semibold">Quitar</th>
+              </tr>
+            </thead>
+            <tbody id="f_body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-3">
+        <button id="f_btnDescargar"
+                class="rounded-xl px-5 py-2.5 font-semibold bg-blue-600 text-white hover:bg-blue-700">
+          Descargar TXT (F)
+        </button>
+        <button id="f_btnLimpiar"
+                class="rounded-xl px-5 py-2.5 font-semibold bg-slate-200 text-slate-800 hover:bg-slate-300">
+          Limpiar
+        </button>
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-xs text-slate-500">Vista previa (una línea por fila)</span>
+          <div class="flex items-center gap-2">
+            <button id="f_btnCopiar" type="button"
+                    class="text-[11px] px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 hover:bg-slate-300">
+              Copiar cadena
+            </button>
+            <span id="f_estado"
+                  class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Sin filas</span>
+          </div>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-3">
+          <pre id="f_preview"
+               class="whitespace-pre-wrap font-mono text-[11px] md:text-xs text-slate-800">—</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= TRAMA J ============= -->
+    <section id="tramaJ" data-trama class="soft bg-white rounded-2xl p-6 space-y-6 hidden">
+      <h2 class="text-lg md:text-xl font-semibold mb-2">TRAMA J – Horas Programadas por Colegio Profesional</h2>
+
+      <div class="grid md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-xs text-slate-500 mb-1">Periodo de Reporte</label>
+          <input id="j_periodo" type="month"
+                 class="w-full rounded-lg border border-slate-200 p-2.5 focus:ring-4 focus:ring-indigo-200">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-500 mb-1">Código de la IPRESS</label>
+          <input id="j_ipress" type="number" min="0" step="1"
+                 class="w-full rounded-lg border border-slate-200 p-2.5 focus:ring-4 focus:ring-indigo-200"
+                 placeholder="Ej. 00002389">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-500 mb-1">Código de la UGIPRESS</label>
+          <input id="j_ugipress" type="number" min="0" step="1"
+                 class="w-full rounded-lg border border-slate-200 p-2.5 focus:ring-4 focus:ring-indigo-200"
+                 placeholder="Ej. 00002389">
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <p class="text-xs text-slate-500 font-medium">
+            Detalle por Código de Colegio Profesional
+          </p>
+          <button id="j_addRow" type="button"
+                  class="px-4 py-2 rounded-xl bg-emerald-500 text-white text-xs font-semibold hover:bg-emerald-600">
+            + Agregar Código de Colegio
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-[11px] md:text-[11px]">
+            <thead class="bg-slate-50">
+              <tr>
+                <th class="px-2 py-1 text-left font-semibold">Código Colegio</th>
+                <th class="px-2 py-1 text-center font-semibold">Total Profesionales</th>
+                <th class="px-2 py-1 text-center font-semibold">Horas Ambulatoria</th>
+                <th class="px-2 py-1 text-center font-semibold">Horas Emergencia</th>
+                <th class="px-2 py-1 text-center font-semibold">Horas Hospitalización</th>
+                <th class="px-2 py-1 text-center font-semibold">Horas Administrativas</th>
+                <th class="px-2 py-1 text-center font-semibold">Horas Capacitación</th>
+                <th class="px-2 py-1 text-center font-semibold">Horas Centro Quirúrgico</th>
+                <th class="px-2 py-1 text-center font-semibold">Horas Centro Obstétrico</th>
+                <th class="px-2 py-1 text-center font-semibold">Horas Procedimientos</th>
+                <th class="px-2 py-1 text-center font-semibold">Horas Otras Actividades</th>
+                <th class="px-2 py-1 text-center font-semibold">Quitar</th>
+              </tr>
+            </thead>
+            <tbody id="j_body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-3">
+        <button id="j_btnDescargar"
+                class="rounded-xl px-5 py-2.5 font-semibold bg-blue-600 text-white hover:bg-blue-700">
+          Descargar TXT (TAJ0)
+        </button>
+        <button id="j_btnLimpiar"
+                class="rounded-xl px-5 py-2.5 font-semibold bg-slate-200 text-slate-800 hover:bg-slate-300">
+          Limpiar
+        </button>
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-xs text-slate-500">Vista previa (una línea por código de colegio)</span>
+          <div class="flex items-center gap-2">
+            <button id="j_btnCopiar" type="button"
+                    class="text-[11px] px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 hover:bg-slate-300">
+              Copiar cadena
+            </button>
+            <span id="j_estado"
+                  class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Sin filas</span>
+          </div>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-3">
+          <pre id="j_preview"
+               class="whitespace-pre-wrap font-mono text-[11px] md:text-xs text-slate-800">—</pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Tu lógica en JS -->
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
